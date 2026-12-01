@@ -78,6 +78,37 @@
                 </div>
             {% endif %}
 
+            {% if questions %}
+                <div class="mcq-container">
+
+                    <h2>Sample MCQs (Testing)</h2>
+
+                    {% for q in questions %}
+
+                        <div class="question-box">
+
+                            <h3>{{ forloop.counter }}. {{ q.question }}</h3>
+
+                            {% for option in q.options %}
+
+                                <label>
+                                    <input type="radio"
+                                           name="question_{{ forloop.parentloop.counter }}"
+                                           value="{{ option }}">
+                                    {{ option }}
+                                </label>
+
+                                <br>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+            {% endif %}
+
             <!-- Error Message -->
             {% if error %}
                 <p class="error-message">
