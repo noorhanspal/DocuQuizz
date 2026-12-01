@@ -7,6 +7,7 @@ from django.shortcuts import render
 
 from .extract_text import extract_pdf_text, extract_docx_text
 from .chunk_text import split_text_into_chunks
+from .sample_mcqs import get_sample_mcqs
 
 
 def home(request):
@@ -71,9 +72,12 @@ def home(request):
             # Print total chunks in terminal
             print("Total chunks created:", len(chunks))
 
+            questions = get_sample_mcqs()
+
             return render(request, 'mcq/home.html', {
                 'success': f'File uploaded successfully: {filename}',
-                'extracted_text': extracted_text
+                'extracted_text': extracted_text,
+                'questions': questions
             })
 
         else:
